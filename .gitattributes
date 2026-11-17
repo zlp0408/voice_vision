@@ -1,0 +1,30 @@
+# 统一换行符 —— 板子是 Linux，CRLF 会让 shell 脚本直接报
+# "/bin/sh^M: bad interpreter"。
+* text=auto eol=lf
+
+# shell 脚本必须是 LF，否则板上跑不了
+*.sh text eol=lf
+
+# C/C++ 源码也统一 LF
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+
+# Python 同样
+*.py text eol=lf
+
+# 文档和配置
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# 二进制文件不要做任何转换
+*.so binary
+*.onnx binary
+*.rknn binary
+*.rkllm binary
+*.wav binary
+*.jpg binary
+*.png binary

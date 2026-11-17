@@ -1,0 +1,30 @@
+# 唤醒词表
+#
+# 格式：拼音（声母/韵母用空格分开） @ 显示用的汉字
+# 拼音必须全部出现在 tokens.txt 的 227 个符号里，否则 sherpa 会直接退出进程。
+#
+# 这个模型建模单元是「声母 + 韵母」，所以每个字的拼音都要拆成两段：
+#     你  n ǐ      好  h ǎo      小  x iǎo      爱  ài
+#     同  t óng    学  x ué
+#
+# 三个容易错的地方：
+#   1. zh / ch / sh 是整体声母，不要拆成 z h
+#   2. i 开头的韵母要带 i：小 = x iǎo，不是 x ǎo
+#   3. 零声母的字只有一个符号：爱 = ài，安 = ān
+#
+# 一行一个唤醒词。词越短越容易误触发：「小爱同学」比「你好小爱」稳。
+#
+# 改完先跑 python3 src/kws.py --list 确认能被解析，
+# 再跑 python3 src/kws.py 试命中率。
+#
+# 注意：sherpa 的 C++ 解析器不认注释（# 开头会被当成阈值标记，
+# 然后 std::stof("") 抛 ValueError: stof）。src/kws.py 会在交给 sherpa
+# 之前过滤掉这些行，但如果你直接用 sherpa 的命令行工具，必须手动删掉。
+#
+# 用法：
+#   cp models/kws/keywords.txt.example models/kws/keywords.txt
+# 或者直接放到板上：
+#   cp models/kws/keywords.txt.example /userdata/install/kws/keywords.txt
+
+n ǐ h ǎo x iǎo ài @你好小爱
+x iǎo ài t óng x ué @小爱同学

@@ -1,0 +1,56 @@
+# ---- 模型（体积大，由使用者在板上自行准备，来源见 models/README.md）----
+models/kws/*.onnx
+models/kws/tokens.txt
+*.rknn
+*.rkllm
+*.onnx
+*.safetensors
+*.bin
+vocos-*
+
+# ---- 运行时产物 ----
+output/
+*.wav
+!models/**/check.wav
+image_embed.bin
+
+# ---- 编译产物 ----
+cpp/build/
+*.o
+*.a
+llm_demo
+vl_probe
+!llm_demo.cpp
+!vl_probe.cpp
+
+# ---- 日志 ----
+*.log
+*.npz
+cam_probe.log
+cam_capture.log
+npu_diag.log
+audio_probe.log
+
+# ---- 压缩包 / 依赖 ----
+*.tar.bz2
+*.tar.gz
+*.zip
+*.whl
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地私有配置 ----
+# 板子 IP、用户名之类的个人设置不要提交
+local.conf
